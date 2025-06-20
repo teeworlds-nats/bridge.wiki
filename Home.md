@@ -92,9 +92,9 @@ Common combinations:
 - I.chat / I.game / I.server
 - E.* (all error types)
 
-### Additional Links
+## Additional Links
 TODO URLs
 
-- [Econ configs](TODO)
-- [Handler configs](TODO)
+- [Econ configs](https://github.com/teeworlds-nats/bridge/wiki/Econ-Service)
+- [Handler configs](https://github.com/teeworlds-nats/bridge/wiki/Handler-Service)
 - [Telegram integration](TODO)
