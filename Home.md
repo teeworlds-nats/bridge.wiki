@@ -57,14 +57,30 @@ args: {}  # Inherited by all paths if not overridden
 ```yaml
 nats:
   server:
-    - nats://127.0.0.1:4222
+    - "nats://127.0.0.1:4222"
+  from:
+    - "tw.{{type}}.write.{{server_name}}"
+    - "tw.sync"
+  to:
+    - "tw.{{type}}.read.{{server_name}}"
+
+  # Required value to be sent to all "econ" services, not just one of the queues.
+  queue: ""
 
 econ:
-  host: {{server_name}}:8303  # Excellent solution if you have your own DNS server (Kubernetes handles this in my case when service names match args.server_name)
-  password: econ_password  # Replace with actual Econ password
+  host: "{{server_name}}.{{type}}-tw:8000" # Excellent solution if you have your own DNS server (Kubernetes handles this in my case when service names match args.server_name)
+  password: econ_password # Replace with actual Econ password
+  first_commands:
+    - "say [SYSTEM] ECON Bridge connected!"
+  tasks:
+    - command: "bans_save bans"
+      delay: 300
+    - command: "" # attempt to send a message to the server to re-establish the connection if it fails to send it
+      delay: 5
 
 args:
-  server_name: fng-1
+  server_name: "fng-1"
+  type: "fng"
   message_thread_id: 1379  # Integer only (Telegram thread ID)
 ```
 
@@ -79,9 +95,9 @@ paths:
     regex:
       - "^(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}) (I|E) ([a-z]+): (.*)"
     to:
-      - tw.DDnet.{{2}}.{{3}}  # 0 - Original full message text
+      - tw.DDnet.{{2}}.{{3}}  # {{0}} - Original full message text
     args:
-      message_text: "{{3}}"    # 0 - Corresponds to paths[?].to's {{1}}
+      message_text: "{{3}}"    # {{0}} - Corresponds to paths[?].to's {{1}}
       message_regex: "^\\d+:-?\\d+:([^:]+: .+)$"
       not_starts_with: "***"
 ```
