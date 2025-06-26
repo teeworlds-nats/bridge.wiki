@@ -30,7 +30,7 @@ econ:
     - "say Greetings from ByFox"
 ```
 
-### Scheduled Tasks
+### Cron and Scheduled Tasks
 ```yaml
 nats:
   server:
@@ -40,11 +40,19 @@ econ:
   host: 127.0.0.1:8303
   password: econ_password
   tasks:
-    - command: "status"
-      delay: 10  # Default: 60 seconds
+    - cron: "*/5 * * * * *"  # on 5 seconds
+      commands:
+        - "say I"
+        - "say Love"
+        - "say ByFox"
+      type: all # line(default), random, all
+    - cron: "0 */5 * * * *"  # on 5 min
+      commands:
+        - "bans_save bans"
     # Can be used as server ping to verify connection stability (recommended)
-    - command: ""
-      delay: 5
+    - delay: 5
+      commands:
+        - ""
 ```
 
 ### Custom Path Configuration
