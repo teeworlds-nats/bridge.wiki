@@ -73,9 +73,12 @@ econ:
   first_commands:
     - "say [SYSTEM] ECON Bridge connected!"
   tasks:
-    - command: "bans_save bans"
+    - command: 
+        - "bans_save bans"
       delay: 300
-    - command: "" # attempt to send a message to the server to re-establish the connection if it fails to send it
+      # attempt to send a message to the server to re-establish the connection if it fails to send it
+    - command: 
+        - ""
       delay: 5
 
 args:
@@ -109,8 +112,7 @@ Common combinations:
 - E.* (all error types)
 
 ## Additional Links
-TODO URLs
 
 - [Econ configs](https://github.com/teeworlds-nats/bridge/wiki/Econ-Service)
 - [Handler configs](https://github.com/teeworlds-nats/bridge/wiki/Handler-Service)
-- [Telegram integration](TODO)
+- [Telegram integration](TODO) # Todo
