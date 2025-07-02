@@ -13,14 +13,14 @@ bot:
 # Optional message formatting:
 # format:
 #   text:
-#     - format: "{{2}}[{{from.username}}] {{0}}"  # Message template
-#       escape: true  # HTML escaping
-#     - format: "say \"{{1}}\""  # In-game command
+#     - format: "{{2}}[{{from.username}}] {{0}}"
+#       escape: true
+#     - format: "say \"{{1}}\""
 #   reply:
 #     - format: "{{2}}[{{reply_to_message.message_id}}] [{{reply_to_message.from.username}}] {{0}}"
-#   media: "[MEDIA] "  # Media prefix
-#   sticker: "[STICKER] "  # Sticker prefix
-# args: {}  # Additional arguments
+#   media: "[MEDIA] "
+#   sticker: "[STICKER] "
+# args: {}
 ```
 
 ## Configuration Examples
@@ -41,7 +41,7 @@ nats:
   server:
     - nats://127.0.0.1:4222
   from:
-    - "tw.DDnet.I.chat"  # Subscribe to game chat
+    - "tw.DDnet.I.chat"
 
 bot:
   token:
@@ -61,14 +61,14 @@ bot:
 format:
   text:
     - format: "{{2}}[{{from.username}}] {{0}}"  # Format: [Username] Message
-      escape: true  # Enable HTML escaping
-    - format: "say \"{{1}}\""  # Game command format
+      escape: true
+    - format: "say \"{{1}}\""
   reply:
     - format: "{{2}}[{{reply_to_message.message_id}}] [{{reply_to_message.from.username}}] {{0}}"
       escape: true
     - format: "say \"{{1}}\""
-  media: "[MEDIA] "  # Media message prefix
-  sticker: "[STICKER] "  # Sticker message prefix
+  media: "[MEDIA] "
+  sticker: "[STICKER] "
 ```
 
 ## Formatting Variables
