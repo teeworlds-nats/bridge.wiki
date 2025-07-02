@@ -112,7 +112,6 @@ Common combinations:
 - E.* (all error types)
 
 ## Additional Links
-
 - [Econ configs](https://github.com/teeworlds-nats/bridge/wiki/Econ-Service)
-- [Handler configs](https://github.com/teeworlds-nats/bridge/wiki/Handler-Service)
-- [Telegram integration](TODO) # Todo
+- [Handler configs](https://github.com/teeworlds-nats/bridge/wiki/Handler-Service) 
+- [Telegram integration](https://github.com/teeworlds-nats/bridge/wiki/Telegram)
