@@ -11,6 +11,9 @@ econ: {}  # Required field - omitting will cause "panic"
 #  auth_message: "Authentication successful"  # Default value
 #  first_commands: []  # Example below
 #  tasks: []  # Example below
+#  ping:
+#    enable: true
+#    delay: 5  
 #  reconnect:
 #    max_attempts: 20
 #    sleep: 10
@@ -49,10 +52,9 @@ econ:
     - cron: "0 */5 * * * *"  # on 5 min
       commands:
         - "bans_save bans"
-    # Can be used as server ping to verify connection stability (recommended)
-    - delay: 5
+    - delay: 300
       commands:
-        - ""
+        - "say Hi :)"
 ```
 
 ### Custom Path Configuration
